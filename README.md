@@ -77,7 +77,7 @@ Select and configure a webcam for use with WiFi QR operations. This option will 
 ### Additional Commands
 
 -   `wifi-qr -L` Use legacy (backslash) encoding/decoding.
--   `wifi-qr -v` Display the version of WiFi-QR (Version 0.3).
+-   `wifi-qr -v` Display the version of WiFi-QR (Version 0.5).
 -   `wifi-qr -h` Show the help message.
 
 
@@ -137,10 +137,17 @@ Once the repository is enabled, install the package:
 sudo dnf install wifi-qr
 ```
 
-## Experimental (v0.4)
+## v0.5
 
-- Zenity and Kdialog Option
-- RPM, DEB, TGZ support
+- **Security fix**: Remove `eval` from QR parsing — command injection via crafted QR key (CWE-78). Replace with direct array assignment via nameref. All scan modes affected (`-s`, `-q`, `-f`, `-p`).
+- Fix: strip surrounding double quotes from nmcli numeric PSK
+- Packaging: move `debian/` to `debian/latest` branch (DEP-14 layout)
+- Signed upstream tarball (`wifi-qr_0.5.orig.tar.xz.asc`) included in Debian source package
+
+## v0.4
+
+- Zenity and Kdialog support
+- RPM, DEB, TGZ packaging support
 
 ## Experimental (v0.3-2)
 
@@ -181,8 +188,8 @@ bash reading replace with nmcli
 - [x] QR-data
 - [x] WPA3-PSK
 - [x] Webcam Selector
+- [x] Kdialog with KDE
 - [ ] Additional LDAP Login
-- [ ] Kdialog with KDE
 
 ###  Improve
   LDAP and LEAP
