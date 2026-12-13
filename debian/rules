@@ -1,0 +1,6 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+execute_after_dh_install:
+	install -Dm644 wifi-qr.metainfo.xml debian/wifi-qr/usr/share/metainfo/org.debian.wifi-qr.metainfo.xml
