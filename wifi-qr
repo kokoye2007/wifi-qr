@@ -331,6 +331,8 @@ call_wifi_pass() {
   WIFIS="${WIFIS//\\([;,:\"])/}"
   SSID=$(nmcli -g 802-11-wireless.ssid connection show "${WIFIS}")
   KEEY=$(nmcli -g 802-11-wireless-security.psk  -s connection show "${WIFIS}")
+  # Strip surrounding double quotes added by some nmcli versions for numeric passwords
+  [[ "$KEEY" == \"*\" ]] && KEEY="${KEEY:1:-1}"
   PSK=$(nmcli -g 802-11-wireless-security.key-mgmt  connection show "${WIFIS}" )
   HIDN=$(nmcli -g 802-11-wireless.hidden connection show "${WIFIS}")
 
