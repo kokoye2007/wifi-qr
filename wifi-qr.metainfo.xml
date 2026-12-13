@@ -49,12 +49,23 @@
   <launchable type="desktop-id">wifi-qr.desktop</launchable>
 
   <url type="homepage">https://github.com/kokoye2007/wifi-qr</url>
-  <developer_name>kokoye2007</developer_name>
+  <developer id="io.github.kokoye2007">
+    <name>kokoye2007</name>
+  </developer>
 
   <provides>
     <binary>wifi-qr</binary>
   </provides>
   <releases>
+    <release version="0.5" date="2026-12-14">
+      <description>
+        <p>Security and bugfix release:</p>
+        <ul>
+          <li>Fix command injection vulnerability in Wi-Fi QR code parsing</li>
+          <li>Strip surrounding double quotes from numeric passwords in nmcli output</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.4-1" date="2024-12-18">
       <description>
         <p>New features:</p>

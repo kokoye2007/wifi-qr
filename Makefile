@@ -15,7 +15,7 @@ ICON_FILES = wifi-qr.svg
 METAINFO = wifi-qr.metainfo.xml
 
 # Variables
-VERSION := 0.4
+VERSION := 0.5
 DEBIAN_REVISION := 1
 DEBIAN_VERSION := $(VERSION)-$(DEBIAN_REVISION)
 SOFTWARE := wifi-qr
@@ -160,7 +160,7 @@ debug:
 # Git-buildpackage for Debian package building
 gbp:
 	@echo "Running Git-buildpackage..."
-	gbp buildpackage --git-tag-only --git-ignore-branch
+	gbp buildpackage
 	@echo "Git-buildpackage complete."
 
 # Build Debian binary package

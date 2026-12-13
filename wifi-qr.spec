@@ -1,5 +1,5 @@
 Name:           wifi-qr
-Version:        0.4
+Version:        0.5
 Release:        1%{?dist}
 Summary:        Wi-Fi password share via QR codes
 License:        GPL-3.0-or-later
@@ -47,6 +47,12 @@ install -m 644 wifi-qr.metainfo.xml %{buildroot}%{_metainfodir}/
 %{_metainfodir}/wifi-qr.metainfo.xml
 
 %changelog
+* Mon Dec 14 2026 kokoye2007 <kokoye2007@gmail.com> - 0.5-1
+- New upstream release (0.5)
+- Fix command injection in Wi-Fi QR parsing (PR #36)
+- Strip surrounding double quotes from nmcli numeric PSK
+- Update AppStream metainfo developer tag
+
 * Thu Dec 19 2024 kokoye2007 <kokoye2007@gmail.com> - 0.4-1
 - New upstream release (0.4)
 - Added keyboard-support
