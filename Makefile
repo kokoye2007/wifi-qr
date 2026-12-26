@@ -15,7 +15,7 @@ ICON_FILES = wifi-qr.svg
 METAINFO = wifi-qr.metainfo.xml
 
 # Variables
-VERSION := 0.5
+VERSION := 0.5.1
 DEBIAN_REVISION := 1
 DEBIAN_VERSION := $(VERSION)-$(DEBIAN_REVISION)
 SOFTWARE := wifi-qr

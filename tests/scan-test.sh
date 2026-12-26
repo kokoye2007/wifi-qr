@@ -3,15 +3,10 @@
 # fakes, so no camera, display or network is used.
 # Usage: tests/scan-test.sh [path to wifi-qr]
 
-source=${1:-$(dirname "$0")/../wifi-qr}
+script=$(realpath "${1:-$(dirname "$0")/../wifi-qr}")
 work=$(realpath "$(mktemp -d)") || exit 1
 trap 'rm -rf "$work"' EXIT
-mkdir "$work/bin" "$work/home"
-
-# Keep the scan file out of /tmp so that parallel runs do not collide
-script=$work/wifi-qr
-# shellcheck disable=SC2016
-sed 's|cwd="/tmp"|cwd="$WORK"|' "$source" > "$script" || exit 1
+mkdir "$work/bin" "$work/home" "$work/tmp"
 
 cat > "$work/bin/nmcli" <<'EOF'
 #!/bin/sh
@@ -21,6 +16,13 @@ EOF
 cat > "$work/bin/zbarimg" <<'EOF'
 #!/bin/sh
 cat "$WORK/payload"
+EOF
+cat > "$work/bin/zbarcam" <<'EOF'
+#!/bin/sh
+[ -s "$WORK/payload" ] || exit 1
+cat "$WORK/payload"
+# wifi-qr looks for a process named zbarcam, so do not exec here
+sleep 2 >/dev/null 2>&1
 EOF
 cat > "$work/bin/zenity" <<'EOF'
 #!/bin/sh
@@ -46,7 +48,7 @@ run() { # payload, wifi-qr options...
     : > "$work/dialogs"
     shift
     (cd "$work" && env -u WIFIQR_GUI WORK="$work" HOME="$work/home" \
-        XDG_CONFIG_HOME="$work/home" TERM=dumb PATH="$work/bin:$PATH" \
+        XDG_CONFIG_HOME="$work/home" TMPDIR="$work/tmp" TERM=dumb PATH="$work/bin:$PATH" \
         timeout 20 bash "$script" "$@" 2>&1)
 }
 
@@ -99,13 +101,28 @@ for bad in 'x]=1 [$(touch PWNED)]=1 [y:1' '$(touch PWNED):1' 'P:$(touch PWNED)' 
     done
 done
 result "hostile payloads are parsed" "$parsed"
-[ ! -e "$work/PWNED" ]
-result "payload is never executed" $?
+pwned=0
+[ -e "$work/PWNED" ] && pwned=1
+result "payload is never executed" "$pwned"
 
 for gui in zenity kdialog; do
     run 'https://example.com' -d "$gui" -p >/dev/null
     grep -q 'not a WiFi QR' "$work/dialogs"
     result "$gui tells the user about a wrong QR code" $?
 done
+
+mkdir -p "$work/home/wifi-qr"
+for gui in zenity kdialog; do
+    printf 'qrwebcam=\n' > "$work/home/wifi-qr/config"
+    run 'https://example.com' -d "$gui" -q | grep -q 'warning: Invalid configuration format'
+    result "$gui warning for a broken webcam config" $?
+done
+rm -rf "$work/home/wifi-qr"
+
+run 'WIFI:T:WPA;S:MYWIFI;P:PASSWORD;H:false;w' -s | grep -q 'SSID: *MYWIFI *$'
+result "webcam scan" $?
+
+leftover=$(find "$work/tmp" -type f | wc -l)
+result "no scan data left in the temporary folder" "$leftover"
 
 exit "$fail"

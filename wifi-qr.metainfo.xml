@@ -57,6 +57,17 @@
     <binary>wifi-qr</binary>
   </provides>
   <releases>
+    <release version="0.5.1" date="2026-12-27">
+      <description>
+        <p>Bugfix release. Thanks to Arthur Perrin for the bug report.</p>
+        <ul>
+          <li>Accept Wi-Fi QR codes with a non-standard ending</li>
+          <li>Show a message when a scanned code is not a Wi-Fi QR code</li>
+          <li>Show webcam configuration warnings</li>
+          <li>Keep scanned data in a private temporary file</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.5" date="2026-12-14">
       <description>
         <p>Security and bugfix release:</p>
