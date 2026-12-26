@@ -415,6 +415,8 @@ urimap_parse(){
   IFS=$' \t\n'
 
   for element in "${elements[@]}"; do
+    # Skip empty fields and anything that is not "key:value"
+    [[ $element == [!:]*:* ]] || continue
     key=${element%%:*}
     value=${element#*:}
     if [[ $LEGACY_MODE ]]; then
@@ -443,7 +445,13 @@ call_wifi_scan() {
   wifiqrdata=$(< "$qr_data")
   rm -f "$qr_data"
 
-  if [[ $wifiqrdata != WIFI:*\; ]]; then
+  declare -A urimap
+  if [[ $wifiqrdata == WIFI:* ]]; then
+    urimap_parse urimap "${wifiqrdata:5}"
+  fi
+
+  # The ending differs between generators, but a network name is required
+  if [[ -z ${urimap[S]} ]]; then
     echo -e "${RED}============================${RESET}"
     echo -e "${BOLD}${WHITE}It is not a WiFi QR code ${RESET}"
     echo -e "${RED}============================${RESET}"
@@ -453,9 +461,6 @@ call_wifi_scan() {
     QSSIDO=NOWIFI
     return
   else
-    declare -A urimap
-
-    urimap_parse urimap "${wifiqrdata:5:-1}"
     local k v
     for k in "${!urimap[@]}"; do
       v=${urimap[$k]}
@@ -551,7 +556,10 @@ call_wifi_scan_gui() {
   call_wifi_scan "$1"
 
   # Function with QR data
-  if [[ "$QSSIDO" =~ "ON" ]]; then
+  if [[ "$QSSIDO" == "NOWIFI" ]]; then
+    w_warn "This is not a WiFi QR code."
+
+  elif [[ "$QSSIDO" =~ "ON" ]]; then
     case "${WIFIQR_GUI}" in
       zenity)
         zenity --question --title="Connect to WiFi" --text="Connect to '$QSSID'?" --width=200 --height=120 --icon=network-wireless 2>/dev/null
