@@ -34,7 +34,7 @@ GREEN=$(tput setaf 2)
 BLUE=$(tput setaf 4)
 RESET=$(tput sgr0)
 BOLD=$(tput bold)
-VERSION="0.5"
+VERSION="0.5.1"
 
 #RAW DATA SAMPLE
 #"WIFI:S:$SSID;P:$PASSWORD;T:$KEY_TYPE;H:$true;"
@@ -432,9 +432,9 @@ urimap_parse(){
 call_wifi_scan() {
   mode=$1
   wifiqrdata=''
-  # tmp data-matrix holder
-  cwd="/tmp"
-  qr_data="$cwd/wifi-qr-scan"
+  # Private temporary file for the scanned data, removed on every exit
+  qr_data=$(mktemp) || w_die "Cannot create a temporary file."
+  trap 'rm -f "$qr_data"' EXIT
 
   if [[ $mode == "cam" ]]; then
     call_zbar_cam_scan "$qr_data"
@@ -765,13 +765,13 @@ check_existing_config() {
         local current_device_name
 
         if ! current_device=$(grep "qrwebcam=" "${CONFIG_FILE}" | cut -d= -f2); then
-            w_warning "Failed to read webcam device from config."
+            w_warn "Failed to read webcam device from config."
             get_webcam_devices
             return
         fi
 
         if ! current_device_name=$(grep "qrcamname=" "${CONFIG_FILE}" | cut -d= -f2); then
-            w_warning "Failed to read webcam name from config."
+            w_warn "Failed to read webcam name from config."
             get_webcam_devices
             return
         fi
@@ -829,7 +829,7 @@ check_existing_config() {
                 esac
             else
                 # Fallback to command line interface
-                w_warning "The configured webcam device '$current_device_name' is not available."
+                w_warn "The configured webcam device '$current_device_name' is not available."
                 echo "Options:"
                 echo "1) Select new webcam device"
                 echo "2) Remove configuration"
@@ -851,7 +851,7 @@ check_existing_config() {
                 esac
             fi
         else
-            w_warning "Invalid configuration format."
+            w_warn "Invalid configuration format."
             get_webcam_devices
         fi
     else
@@ -882,12 +882,12 @@ get_webcam_devices() {
         if [ -d "$sysdev" ] && [ -f "$sysdev/name" ]; then
             local id dev name
 
-            id=$(basename "$sysdev") || { w_warning "Failed to get device ID for $sysdev."; continue; }
+            id=$(basename "$sysdev") || { w_warn "Failed to get device ID for $sysdev."; continue; }
             dev="/dev/$id"
 
             # Check if the device is valid
             if [ -c "$dev" ] && [ -r "$dev" ]; then
-                name=$(<"$sysdev/name") || { w_warning "Failed to read name for $sysdev."; continue; }
+                name=$(<"$sysdev/name") || { w_warn "Failed to read name for $sysdev."; continue; }
 
                 # Skip duplicate device names
                 if ! is_device_duplicate "$name"; then
@@ -1023,7 +1023,7 @@ save_config() {
                 kdialog --title "Webcam Selected" --msgbox "Selected Webcam: ${name} (${device})"
                 ;;
             *)
-                w_warning "Unsupported GUI for confirmation: ${WIFIQR_GUI}."
+                w_warn "Unsupported GUI for confirmation: ${WIFIQR_GUI}."
                 ;;
         esac
     else

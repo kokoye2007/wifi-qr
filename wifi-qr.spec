@@ -1,5 +1,5 @@
 Name:           wifi-qr
-Version:        0.5
+Version:        0.5.1
 Release:        1%{?dist}
 Summary:        Wi-Fi password share via QR codes
 License:        GPL-3.0-or-later
@@ -47,6 +47,14 @@ install -m 644 wifi-qr.metainfo.xml %{buildroot}%{_metainfodir}/
 %{_metainfodir}/wifi-qr.metainfo.xml
 
 %changelog
+* Sun Dec 27 2026 kokoye2007 <kokoye2007@gmail.com> - 0.5.1-1
+- New upstream release (0.5.1)
+- Accept Wi-Fi QR codes with a non-standard ending (#37),
+  thanks to Arthur Perrin for the report
+- Show a message when a scanned code is not a Wi-Fi QR code
+- Show webcam configuration warnings
+- Keep scanned data in a private temporary file
+
 * Mon Dec 14 2026 kokoye2007 <kokoye2007@gmail.com> - 0.5-1
 - New upstream release (0.5)
 - Fix command injection in Wi-Fi QR parsing (PR #36)

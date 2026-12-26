@@ -77,7 +77,7 @@ Select and configure a webcam for use with WiFi QR operations. This option will 
 ### Additional Commands
 
 -   `wifi-qr -L` Use legacy (backslash) encoding/decoding.
--   `wifi-qr -v` Display the version of WiFi-QR (Version 0.5).
+-   `wifi-qr -v` Display the version of WiFi-QR (Version 0.5.1).
 -   `wifi-qr -h` Show the help message.
 
 
@@ -138,6 +138,14 @@ Once the repository is enabled, install the package:
 ```bash
 sudo dnf install wifi-qr
 ```
+
+## v0.5.1
+
+- Fix: accept Wi-Fi QR codes with a non-standard ending (#37). Thanks to Arthur Perrin (@Onion2222) for the report.
+- Fix: show a message in the GUI when a scanned code is not a Wi-Fi QR code
+- Fix: show webcam configuration warnings instead of `command not found`
+- Security hardening: keep scanned data in a private temporary file instead of `/tmp/wifi-qr-scan`
+- Add scan tests: `tests/scan-test.sh`
 
 ## v0.5
 
