@@ -1,0 +1,120 @@
+name: Bug report
+description: Something in wifi-qr does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Issues are public.** Replace your Wi-Fi name and password with
+        fake values, and do not attach a photo of your real QR code.
+
+        Sometimes the password itself causes the bug, for example when it contains `;` `:` `\` `"` `%`
+        or a space. In that case, use a fake password with the same special characters in the same
+        places: `my;Pass\word1` becomes `aa;Aaaa\aaaa1`.
+
+        **Security problem?** Please do not open an issue. Use
+        [private reporting](https://github.com/kokoye2007/wifi-qr/security/advisories/new) instead.
+  - type: input
+    id: version
+    attributes:
+      label: wifi-qr version
+      description: Output of `wifi-qr -v`. On Debian/Ubuntu, `dpkg -s wifi-qr | grep Version` is even better.
+      placeholder: 0.5-1
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Installed from
+      options:
+        - Debian / Ubuntu package (apt)
+        - Fedora / RPM package
+        - Arch / AUR
+        - Git or release tarball
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and version
+      description: See `PRETTY_NAME` in `/etc/os-release`.
+      placeholder: Debian GNU/Linux 13 (trixie)
+    validations:
+      required: true
+  - type: input
+    id: desktop
+    attributes:
+      label: Desktop environment and session
+      description: Output of `echo "$XDG_CURRENT_DESKTOP $XDG_SESSION_TYPE"`.
+      placeholder: GNOME wayland
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: What were you doing?
+      multiple: true
+      options:
+        - Scan with webcam, terminal (-s)
+        - Scan with webcam, GUI (-q or menu)
+        - Scan from image file (-f, -p or menu)
+        - Create / share a QR code
+        - Webcam configuration (-w)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the steps or the exact command.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Terminal output
+      description: For GUI problems, start wifi-qr from a terminal and paste what it prints. Remove your password first.
+      render: text
+  - type: dropdown
+    id: special
+    attributes:
+      label: Does the Wi-Fi name or password contain special characters or spaces?
+      description: Do not write the password here. If you can, test whether a simple name and password work.
+      options:
+        - "No, only letters and digits"
+        - "Yes, and a simple name and password work"
+        - "Yes, and a simple name and password fail too"
+        - "Yes, not tested with a simple one"
+        - Not related / not sure
+    validations:
+      required: true
+  - type: input
+    id: generator
+    attributes:
+      label: Scan problems - what made the QR code?
+      description: Phone brand, model and OS version, or the router, app or website.
+      placeholder: Samsung Galaxy S9, Android 9
+  - type: textarea
+    id: payload
+    attributes:
+      label: Scan problems - QR code content
+      description: >-
+        Output of `zbarimg --raw image.png`. Change only the name and password;
+        keep every other character, including special characters and the ending.
+      placeholder: WIFI:T:WPA;S:MYWIFI;P:PASSWORD;H:false;;
+      render: text
+  - type: textarea
+    id: tools
+    attributes:
+      label: Tool versions (optional)
+      description: Output of `nmcli --version; zbarimg --version; bash --version | head -1`
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: My real Wi-Fi password is not in this report, its output or its images.
+          required: true
