@@ -115,6 +115,8 @@ Select and configure a webcam for use with WiFi QR operations. This option will 
 
 [@lamyergeier](https://github.com/lamyergeier) - Installation on Fedora
 
+[@Onion2222](https://github.com/Onion2222 "Arthur Perrin") - QR codes with a non-standard ending
+
 > [!NOTE]
 > Sorry for Code Clean, Rebase and force upload.
 
